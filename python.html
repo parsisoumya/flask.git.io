@@ -1,0 +1,37 @@
+from flask import Flask, render_template, request, redirect, url_for, abort
+app = Flask(_name_)
+# Home Page
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+# About Page
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+# Dynamic route with username
+@app.route('/user/<username>')
+def user_profile(username):
+    return render_template('user.html', name=username)
+
+# Form handling (GET and POST)
+@app.route('/form', methods=['GET','POST'])
+def form():
+    if request.method =='POST':
+        username = request.form.get('username')
+        return redirect(url_for('user_profile', username=username))
+    return render_template('form.html')
+    
+# Error route example
+@app.route('/secret')
+def secret():
+    abort(403)
+
+# Custom error handler
+@app.errorhandler(403)
+def forbidden(error):
+    return "403 Forbidden: Access Denied", 403
+
+if _name_ == ' _main_ ' :
+    app.run(debug=True)
